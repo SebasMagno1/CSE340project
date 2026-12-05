@@ -1,0 +1,79 @@
+<%- include('partials/header', { title }) %>
+
+<main class="main-content">
+    <div class="container auth-container">
+
+        <section class="auth-card">
+            <h1>Create Account</h1>
+
+            <p>Create your account to access the Service Network.</p>
+
+            <% if (errors && errors.length > 0) { %>
+                <div class="form-errors">
+                    <% errors.forEach(error => { %>
+                        <p><%= error %></p>
+                    <% }) %>
+                </div>
+            <% } %>
+
+            <form action="/register" method="POST">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="<%= user.name || '' %>"
+                        required
+                        minlength="2"
+                        maxlength="100"
+                        autocomplete="name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="<%= user.email || '' %>"
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        required
+                        minlength="8"
+                        autocomplete="new-password"
+                    >
+
+                    <small>Password must have at least 8 characters.</small>
+                </div>
+
+                <button type="submit" class="button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="auth-link">
+                Already have an account?
+                <a href="/login">Login here</a>
+            </p>
+        </section>
+
+    </div>
+</main>
+
+<%- include('partials/footer') %>

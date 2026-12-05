@@ -1,0 +1,66 @@
+<%- include('partials/header', { title }) %>
+
+<main class="main-content">
+    <div class="container">
+
+        <section class="page-intro">
+            <p class="eyebrow">ADMINISTRATION</p>
+
+            <h1>Registered Users</h1>
+
+            <p>
+                This page is available only to administrators.
+            </p>
+        </section>
+
+        <div class="users-table-container">
+
+            <% if (users.length === 0) { %>
+
+                <p>No registered users found.</p>
+
+            <% } else { %>
+
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Registration Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% users.forEach(user => { %>
+                            <tr>
+                                <td><%= user.name %></td>
+
+                                <td><%= user.email %></td>
+
+                                <td>
+                                    <span class="role-badge">
+                                        <%= user.role_name %>
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <%= new Date(user.created_at).toLocaleDateString() %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+
+            <% } %>
+
+        </div>
+
+        <p>
+            <a href="/dashboard">Back to Dashboard</a>
+        </p>
+
+    </div>
+</main>
+
+<%- include('partials/footer') %>

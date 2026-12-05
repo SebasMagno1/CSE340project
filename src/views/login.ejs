@@ -1,0 +1,58 @@
+<%- include('partials/header', { title }) %>
+
+<main class="main-content">
+    <div class="container auth-container">
+
+        <section class="auth-card">
+            <h1>Login</h1>
+
+            <p>Enter your account information to continue.</p>
+
+            <% if (loggedOut) { %>
+                <div class="flash-message success">
+                    Logout successful!
+                </div>
+            <% } %>
+
+            <form action="/login" method="POST">
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <button type="submit" class="button">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="auth-link">
+                Don't have an account?
+                <a href="/register">Register here</a>
+            </p>
+        </section>
+
+    </div>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,60 @@
+<%- include('partials/header', { title }) %>
+
+<main class="main-content">
+    <div class="container">
+
+        <section class="dashboard-card">
+            <p class="eyebrow">USER DASHBOARD</p>
+
+            <h1>Welcome, <%= user.name %>!</h1>
+
+            <p>You are successfully logged in.</p>
+
+            <div class="user-information">
+                <h2>Account Information</h2>
+
+                <p>
+                    <strong>Name:</strong>
+                    <%= user.name %>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <%= user.email %>
+                </p>
+
+                <p>
+                    <strong>Role:</strong>
+                    <span class="role-badge">
+                        <%= user.role_name %>
+                    </span>
+                </p>
+            </div>
+
+            <div class="dashboard-actions">
+
+                <a href="/organizations" class="button">
+                    View Organizations
+                </a>
+
+                <a href="/projects" class="button">
+                    View Projects
+                </a>
+
+                <a href="/categories" class="button">
+                    View Categories
+                </a>
+
+                <% if (user.role_name === 'admin') { %>
+                    <a href="/users" class="button admin-button">
+                        Manage Users
+                    </a>
+                <% } %>
+
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<%- include('partials/footer') %>

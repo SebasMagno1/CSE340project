@@ -1,16 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title><%= title %> | CSE 340 Service Network</title>
 
     <link rel="stylesheet" href="/css/main.css">
 </head>
+
 <body>
 
     <header class="site-header">
+
         <div class="container header-container">
 
             <a href="/" class="site-logo">
@@ -19,14 +26,41 @@
             </a>
 
             <nav class="main-navigation" aria-label="Main navigation">
+
                 <ul>
                     <li><a href="/">Home</a></li>
+
                     <li><a href="/organizations">Organizations</a></li>
+
                     <li><a href="/projects">Projects</a></li>
+
                     <li><a href="/categories">Categories</a></li>
+
+                    <% if (isLoggedIn) { %>
+
+                        <li><a href="/dashboard">Dashboard</a></li>
+
+                        <% if (currentUser.role_name === 'admin') { %>
+                            <li><a href="/users">Users</a></li>
+                        <% } %>
+
+                        <li><a href="/logout">Logout</a></li>
+
+                    <% } else { %>
+
+                        <li><a href="/login">Login</a></li>
+
+                        <li><a href="/register">Register</a></li>
+
+                    <% } %>
                 </ul>
+
             </nav>
 
         </div>
+
     </header>
-    
+
+    <div class="container flash-container">
+        <%- include('messages') %>
+    </div>
